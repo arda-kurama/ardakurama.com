@@ -1,7 +1,7 @@
 .navbar {
   position: fixed;
   width: 100%;
-  z-index: 2;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -101,6 +101,7 @@
     transform: translateY(-8px) rotate(-45deg);
   }
 }
+/* ===== GLOBAL RESET & BASE ===== */
 * {
   margin: 0;
   padding: 0;
@@ -116,6 +117,18 @@ body {
   background-color: rgb(45, 45, 50);
 }
 
+/* ===== MIXINS ===== */
+/* ===== ANCHOR OFFSETS ===== */
+#top,
+#highlights,
+#skills,
+#coursework,
+#youtube,
+#contact {
+  scroll-margin-top: 80px;
+}
+
+/* ===== LANDING / HERO ===== */
 #particles-js {
   z-index: 1;
   position: absolute;
@@ -153,14 +166,16 @@ body {
   font-size: 36px;
 }
 
+/* ===== ABOUT / SKILLS ===== */
 .about {
   background: linear-gradient(145deg, rgba(115, 115, 115, 0.15) 15%, rgb(43, 45, 47) 80%);
   border-radius: 2rem;
-  margin: 100vh auto 2vw;
+  margin: 2vw auto;
   width: clamp(1000px, 80vw, 1400px);
   padding: 2vw;
   text-align: center;
   box-shadow: inset 3px 3px 4px rgb(22, 23, 24), inset -3px -3px 4px rgb(64, 67, 70);
+  margin: 100vh auto 2vw;
 }
 .about .title {
   font-size: 72px;
@@ -169,68 +184,399 @@ body {
 }
 .about .body {
   display: flex;
-  padding: 1vw 0 0 0;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  padding: 2rem 0 0 0;
 }
 .about .body .text {
-  box-shadow: 5px 5px 4px rgb(22, 23, 24), -5px -5px 4px rgb(64, 67, 70);
+  background: rgba(22, 23, 24, 0.35);
+  border: 1px solid rgba(119, 136, 153, 0.18);
   border-radius: 1rem;
+  box-shadow: 0 18px 45px rgba(22, 23, 24, 0.9);
   padding: 2vw;
   min-width: 400px;
   max-width: 600px;
-  margin: 1rem;
+  margin: 0;
 }
 .about .body .text img {
-  border-radius: 1rem;
-  width: 250px;
-  height: 300px;
+  border-radius: 16px;
+  width: 300px;
+  height: 350px;
   -o-object-fit: cover;
      object-fit: cover;
   -o-object-position: top;
      object-position: top;
-  box-shadow: inset 0 0 10px #fff, inset 20px 0 40px #f0f, inset -20px 0 40px #0ff, inset 20px 0 100px #f0f, inset -20px 0 100px #0ff, 0 0 20px #fff, -10px 0 40px #f0f, 10px 0 40px #0ff; /* outer right cyan */
+  border: 1px solid rgba(119, 136, 153, 0.25);
+  box-shadow: 0 14px 36px rgba(22, 23, 24, 0.9), 0 6px 20px rgba(128, 255, 212, 0.35);
 }
 .about .body .text .subtitle {
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 400;
   color: rgb(172, 188, 205);
-  margin: 2vw 0 0;
+  margin: 1vw 0 0;
   text-align: left;
 }
 .about .body .skills {
+  position: relative;
+  width: 550px;
+  height: 550px;
+  margin: 0;
   display: flex;
-  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
 }
-.about .body .skills .skill-row {
-  margin: auto;
+.about .body .skills::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background-image: url("../media/main_logo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: invert(1) opacity(0.3);
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
-.about .body .skills .skill-row .skill {
-  width: 150px;
-  height: 100px;
+.about .body .skills .skill {
+  background: rgba(22, 23, 24, 0.35);
+  border: 1px solid rgba(119, 136, 153, 0.18);
   border-radius: 1rem;
-  margin: 1rem;
-  border: double 3px transparent;
-  background-image: linear-gradient(rgb(22, 23, 24), rgb(22, 23, 24)), radial-gradient(circle at top left, #51a2e9, #ff4d5a);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  box-shadow: 0 18px 45px rgba(22, 23, 24, 0.9);
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 200ms ease, transform 200ms ease;
+  z-index: 2;
 }
-.about .body .skills .skill-row .skill img {
+.about .body .skills .skill:hover {
+  border-color: rgba(128, 255, 212, 0.35);
+  transform: translateY(-3px);
+}
+.about .body .skills .skill:nth-child(1) {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.about .body .skills .skill:nth-child(2) {
+  top: 13%;
+  right: 2%;
+}
+.about .body .skills .skill:nth-child(3) {
+  top: 58%;
+  right: 2%;
+}
+.about .body .skills .skill:nth-child(4) {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.about .body .skills .skill:nth-child(5) {
+  top: 58%;
+  left: 2%;
+}
+.about .body .skills .skill:nth-child(6) {
+  top: 13%;
+  left: 2%;
+}
+.about .body .skills .skill img {
   width: auto;
-  height: 50px;
-  margin: 0.5rem;
+  height: 70px;
+  margin: 0 0 0.75rem 0;
 }
-.about .body .skills .skill-row .skill p {
-  font-size: 20px;
-  color: rgb(240, 248, 255);
-  font-weight: 600;
-  text-transform: capitalize;
+.about .body .skills .skill p {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgb(172, 188, 205);
+  margin: 0;
 }
 
+/* ===== CTA BUTTONS ===== */
+.cta {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cta-btn {
+  text-decoration: none;
+  color: rgb(240, 248, 255);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  background: rgba(128, 255, 212, 0.15);
+  border: 1px solid rgba(128, 255, 212, 0.35);
+  transition: all 200ms ease;
+  font-size: 18px;
+}
+.cta-btn:hover {
+  background: rgba(128, 255, 212, 0.22);
+  border-color: rgba(128, 255, 212, 0.55);
+}
+
+/* ===== HIGHLIGHTS ===== */
+.highlights {
+  background: linear-gradient(145deg, rgba(115, 115, 115, 0.15) 15%, rgb(43, 45, 47) 80%);
+  border-radius: 2rem;
+  margin: 2vw auto;
+  width: clamp(1000px, 80vw, 1400px);
+  padding: 2vw;
+  text-align: center;
+  box-shadow: inset 3px 3px 4px rgb(22, 23, 24), inset -3px -3px 4px rgb(64, 67, 70);
+}
+.highlights .title {
+  font-size: 72px;
+  font-weight: 700;
+  color: rgb(240, 248, 255);
+}
+.highlights .highlight {
+  background: rgba(22, 23, 24, 0.35);
+  border: 1px solid rgba(119, 136, 153, 0.18);
+  border-radius: 1rem;
+  box-shadow: 0 18px 45px rgba(22, 23, 24, 0.9);
+  padding: 1.5rem;
+  margin: 1.25rem auto 0;
+  max-width: 1000px;
+  text-align: left;
+}
+.highlights .highlight h3 {
+  font-size: 36px;
+  color: rgb(240, 248, 255);
+  margin-bottom: 0.5rem;
+}
+.highlights .highlight p {
+  color: rgb(119, 136, 153);
+  font-size: 22px;
+  margin-top: 0.35rem;
+  line-height: 1.4;
+}
+.highlights .highlight .stack {
+  color: rgb(128, 255, 212);
+  font-weight: 700;
+  margin-top: 0.75rem;
+}
+.highlights .highlight .links {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ===== COURSEWORK ===== */
+.coursework-preview {
+  background: linear-gradient(145deg, rgba(115, 115, 115, 0.15) 15%, rgb(43, 45, 47) 80%);
+  border-radius: 2rem;
+  margin: 2vw auto;
+  width: clamp(1000px, 80vw, 1400px);
+  padding: 2vw;
+  text-align: center;
+  box-shadow: inset 3px 3px 4px rgb(22, 23, 24), inset -3px -3px 4px rgb(64, 67, 70);
+}
+.coursework-preview .title {
+  font-size: 72px;
+  font-weight: 700;
+  color: rgb(240, 248, 255);
+}
+.coursework-preview .subtitle {
+  font-size: 24px;
+  color: rgb(119, 136, 153);
+  font-weight: 400;
+  margin-top: 0.5rem;
+}
+.coursework-preview .coursework-content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin: 2rem auto;
+  max-width: 1000px;
+}
+.coursework-preview .coursework-semester h4 {
+  font-size: 24px;
+  font-weight: 600;
+  color: rgb(128, 255, 212);
+  margin-bottom: 1rem;
+  text-align: left;
+}
+.coursework-preview .coursework-semester .course-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.coursework-preview .coursework-semester .course-list li {
+  color: rgb(172, 188, 205);
+  font-size: 16px;
+  padding: 0.5rem 0;
+  text-align: left;
+  border-bottom: 1px solid rgba(119, 136, 153, 0.15);
+}
+.coursework-preview .coursework-semester .course-list li:last-child {
+  border-bottom: none;
+}
+.coursework-preview .coursework-semester .course-list li a {
+  color: rgb(128, 255, 212);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 200ms ease;
+}
+.coursework-preview .coursework-semester .course-list li a:hover {
+  color: rgb(240, 248, 255);
+}
+.coursework-preview .coursework-hidden {
+  display: none;
+}
+.coursework-preview .cta {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== YOUTUBE ===== */
+.youtube {
+  background: linear-gradient(145deg, rgba(115, 115, 115, 0.15) 15%, rgb(43, 45, 47) 80%);
+  border-radius: 2rem;
+  margin: 2vw auto;
+  width: clamp(1000px, 80vw, 1400px);
+  padding: 2vw;
+  text-align: center;
+  box-shadow: inset 3px 3px 4px rgb(22, 23, 24), inset -3px -3px 4px rgb(64, 67, 70);
+}
+.youtube .title {
+  font-size: 72px;
+  font-weight: 700;
+  color: rgb(240, 248, 255);
+}
+.youtube .subtitle {
+  font-size: 24px;
+  color: rgb(119, 136, 153);
+  font-weight: 400;
+  margin-top: 0.5rem;
+}
+.youtube .youtube-channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 2rem auto;
+  max-width: 1000px;
+}
+.youtube .youtube-channels .channel {
+  background: rgba(22, 23, 24, 0.35);
+  border: 1px solid rgba(119, 136, 153, 0.18);
+  border-radius: 1rem;
+  box-shadow: 0 18px 45px rgba(22, 23, 24, 0.9);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.youtube .youtube-channels .channel .channel-profile {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  margin-bottom: 1rem;
+  border: 2px solid rgba(128, 255, 212, 0.3);
+}
+.youtube .youtube-channels .channel h4 {
+  font-size: 28px;
+  font-weight: 700;
+  color: rgb(240, 248, 255);
+  margin-bottom: 0.75rem;
+}
+.youtube .youtube-channels .channel p {
+  color: rgb(172, 188, 205);
+  font-size: 16px;
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+.youtube .youtube-channels .channel .cta-btn {
+  align-self: center;
+}
+
+/* ===== CONTACT ===== */
+.home-contact {
+  background: linear-gradient(145deg, rgba(115, 115, 115, 0.15) 15%, rgb(43, 45, 47) 80%);
+  border-radius: 2rem;
+  margin: 2vw auto;
+  width: clamp(1000px, 80vw, 1400px);
+  padding: 2vw;
+  text-align: center;
+  box-shadow: inset 3px 3px 4px rgb(22, 23, 24), inset -3px -3px 4px rgb(64, 67, 70);
+}
+.home-contact .title {
+  font-size: 72px;
+  font-weight: 700;
+  color: rgb(240, 248, 255);
+}
+.home-contact .subtitle {
+  font-size: 24px;
+  color: rgb(119, 136, 153);
+  font-weight: 400;
+  margin-top: 0.5rem;
+}
+.home-contact .contact-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.home-contact .contact-cards .card {
+  background: rgba(22, 23, 24, 0.35);
+  border: 1px solid rgba(119, 136, 153, 0.18);
+  border-radius: 1rem;
+  box-shadow: 0 18px 45px rgba(22, 23, 24, 0.9);
+  padding: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+.home-contact .contact-cards .card:hover {
+  border-color: rgba(128, 255, 212, 0.35);
+  transform: translateY(-3px);
+}
+.home-contact .contact-cards .card img {
+  width: 92px;
+  height: auto;
+  border-radius: 0.5rem;
+}
+.home-contact .contact-cards .card #invert {
+  filter: invert(1);
+  width: 100px;
+}
+.home-contact .contact-cards .card #translate {
+  width: 100px;
+  margin-top: 10px;
+}
+
+/* ===== FOOTER ===== */
 .footer {
   text-align: center;
   color: rgb(119, 136, 153);
   margin: 0 0 1vw;
 }
 
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  color: rgb(119, 136, 153);
+  margin: 0 0 1vw;
+}
+
+/* ===== RESPONSIVE: TABLET (1280px) ===== */
 @media (max-width: 1280px) {
   .landing {
     width: clamp(600px, 80vw, 720px);
@@ -241,11 +587,35 @@ body {
   }
   .about .body {
     flex-direction: column;
+    gap: 2rem;
   }
   .about .body .text {
-    margin: 0 auto 2vw;
+    margin: 0 auto;
+    min-width: auto;
+    max-width: 100%;
+  }
+  .about .body .skills {
+    width: 100%;
+    max-width: 550px;
+  }
+  .highlights .highlight {
+    display: flex;
+    flex-direction: column;
+  }
+  .coursework-preview .coursework-content {
+    grid-template-columns: 1fr;
+  }
+  .youtube .youtube-channels {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .highlights,
+  .coursework-preview,
+  .youtube,
+  .home-contact {
+    width: 90vw;
   }
 }
+/* ===== RESPONSIVE: MOBILE (768px) ===== */
 @media (max-width: 768px) {
   .landing {
     margin: 30vh auto;
@@ -263,28 +633,161 @@ body {
   .landing .hero .typed-title {
     font-size: 32px;
   }
+  .about {
+    margin: 100vh auto 2vw !important;
+  }
+  .about {
+    margin: 2vw auto;
+    width: 90vw;
+  }
+  .about .title {
+    font-size: 36px;
+  }
+  .about .body {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem 0 0 0;
+  }
+  .about .body .text {
+    background: rgba(22, 23, 24, 0.35);
+    border: 1px solid rgba(119, 136, 153, 0.18);
+    border-radius: 1rem;
+    box-shadow: 0 18px 45px rgba(22, 23, 24, 0.9);
+    padding: 1.5rem;
+    min-width: auto;
+    max-width: 100%;
+    margin: 0;
+  }
   .about .body .text img {
-    width: 200px;
-    height: 250px;
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    aspect-ratio: 300/350;
   }
   .about .body .text .subtitle {
     font-size: 20px;
-    padding: 2vw 4vw;
-    text-align: center;
+    padding: 1rem 0 0;
+    text-align: left;
   }
-  .about .body .skills .skill-row .skill {
-    width: 125px;
-    height: 75px;
-    margin: 6px;
+  .about .body .text .cta {
+    justify-content: flex-start;
   }
-  .about .body .skills .skill-row .skill img {
-    height: 30px;
+  .about .body .skills {
+    width: 100%;
+    max-width: 400px;
+    height: 400px;
+    margin: 0 auto;
   }
-  .about .body .skills .skill-row .skill p {
-    font-size: 16px;
+  .about .body .skills::before {
+    width: 80px;
+    height: 80px;
+  }
+  .about .body .skills .skill {
+    width: 110px;
+    height: 110px;
+    padding: 1rem 0.75rem;
+    font-size: 14px;
+  }
+  .about .body .skills .skill img {
+    height: 50px;
+    margin-bottom: 0.5rem;
+  }
+  .about .body .skills .skill p {
+    font-size: 14px;
+  }
+  .highlights {
+    width: 90vw;
+    padding: 1.5rem;
+  }
+  .highlights .highlight {
+    padding: 1rem;
+    margin: 1rem auto 0;
+  }
+  .highlights .highlight h3 {
+    font-size: 36px;
+  }
+  .highlights .highlight p {
+    font-size: 20px;
+  }
+  .highlights .highlight .links {
+    flex-direction: column;
+  }
+  .highlights .highlight .cta-btn {
+    width: 100%;
+  }
+  .coursework-preview {
+    width: 90vw;
+    padding: 1.5rem;
+  }
+  .coursework-preview .coursework-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .coursework-preview .coursework-semester h4 {
+    font-size: 36px;
+  }
+  .coursework-preview .coursework-semester .course-list li {
+    font-size: 20px;
+  }
+  .coursework-preview .cta-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+  .youtube {
+    width: 90vw;
+    padding: 1.5rem;
+  }
+  .youtube .youtube-channels {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .youtube .youtube-channels .channel {
+    padding: 1.5rem;
+  }
+  .youtube .youtube-channels .channel .channel-profile {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 0.75rem;
+  }
+  .youtube .youtube-channels .channel h4 {
+    font-size: 36px;
+    margin-bottom: 0.5rem;
+  }
+  .youtube .youtube-channels .channel p {
+    font-size: 20px;
+    margin-bottom: 1rem;
+  }
+  .home-contact {
+    width: 90vw;
+    padding: 1.5rem;
+  }
+  .home-contact .contact-cards {
+    gap: 1rem;
+  }
+  .home-contact .contact-cards .card {
+    padding: 1.5rem;
+  }
+  .home-contact .contact-cards .card img {
+    width: 60px;
+  }
+  .home-contact .contact-cards .card #invert {
+    width: 70px;
+  }
+  .home-contact .contact-cards .card #translate {
+    width: 70px;
+    margin-top: 8px;
+  }
+  .cta-btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 20px;
   }
 }
+/* ===== RESPONSIVE: SMALL MOBILE (480px) ===== */
 @media (max-width: 480px) {
+  .landing {
+    margin: 25vh auto;
+    width: 95vw;
+  }
   .landing .hero .name {
     font-size: 4.5rem;
   }
@@ -294,20 +797,191 @@ body {
   .landing .hero .typed-title {
     font-size: 24px;
   }
+  .about {
+    margin: 100vh auto 2vw !important;
+  }
+  .about {
+    margin: 1.5vw auto;
+    width: 95vw;
+    padding: 1rem;
+  }
+  .about .title {
+    font-size: 36px;
+  }
+  .about .body {
+    gap: 1.5rem;
+  }
   .about .body .text {
-    min-width: 300px;
-    width: 300px;
+    padding: 1rem;
   }
   .about .body .text img {
-    width: 200px;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    aspect-ratio: 300/350;
   }
   .about .body .text .subtitle {
-    width: 250px;
-    margin: 0 auto;
+    font-size: 16px;
+    padding: 0.75rem 0 0;
   }
-  .about .body .skills .skill-row .skill {
-    width: 95px;
-    height: 75px;
-    margin: 4px;
+  .about .body .text .cta {
+    margin-top: 0.75rem;
+  }
+  .about .body .skills {
+    width: 100%;
+    max-width: 320px;
+    height: 320px;
+  }
+  .about .body .skills::before {
+    width: 60px;
+    height: 60px;
+  }
+  .about .body .skills .skill {
+    width: 90px;
+    height: 90px;
+    padding: 0.75rem 0.5rem;
+  }
+  .about .body .skills .skill img {
+    height: 40px;
+    margin-bottom: 0.4rem;
+  }
+  .about .body .skills .skill p {
+    font-size: 12px;
+  }
+  .highlights {
+    width: 95vw;
+    padding: 1rem;
+  }
+  .highlights .title {
+    font-size: 36px;
+    margin-bottom: 0.5rem;
+  }
+  .highlights .highlight {
+    padding: 0.75rem;
+    margin: 0.75rem auto 0;
+  }
+  .highlights .highlight h3 {
+    font-size: 20px;
+    margin-bottom: 0.4rem;
+  }
+  .highlights .highlight p {
+    font-size: 14px;
+    margin-top: 0.25rem;
+  }
+  .highlights .highlight .stack {
+    margin-top: 0.5rem;
+    font-size: 13px;
+  }
+  .highlights .highlight .links {
+    margin-top: 0.5rem;
+    gap: 0.5rem;
+  }
+  .highlights .highlight .cta-btn {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 14px;
+  }
+  .coursework-preview {
+    width: 95vw;
+    padding: 1rem;
+  }
+  .coursework-preview .title {
+    font-size: 36px;
+  }
+  .coursework-preview .subtitle {
+    font-size: 14px;
+  }
+  .coursework-preview .coursework-content {
+    gap: 1rem;
+    margin: 1rem auto;
+  }
+  .coursework-preview .coursework-semester h4 {
+    font-size: 18px;
+    margin-bottom: 0.75rem;
+  }
+  .coursework-preview .coursework-semester .course-list li {
+    font-size: 13px;
+    padding: 0.4rem 0;
+  }
+  .coursework-preview .cta {
+    margin-top: 1rem;
+  }
+  .coursework-preview .cta-btn {
+    width: 100%;
+    max-width: none;
+    padding: 0.6rem 1rem;
+    font-size: 14px;
+  }
+  .youtube {
+    width: 95vw;
+    padding: 1rem;
+  }
+  .youtube .title {
+    font-size: 36px;
+  }
+  .youtube .subtitle {
+    font-size: 14px;
+  }
+  .youtube .youtube-channels {
+    gap: 1rem;
+    margin: 1rem auto;
+  }
+  .youtube .youtube-channels .channel {
+    padding: 1rem;
+  }
+  .youtube .youtube-channels .channel .channel-profile {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 0.5rem;
+  }
+  .youtube .youtube-channels .channel h4 {
+    font-size: 18px;
+    margin-bottom: 0.4rem;
+  }
+  .youtube .youtube-channels .channel p {
+    font-size: 13px;
+    margin-bottom: 0.75rem;
+  }
+  .youtube .youtube-channels .channel .cta-btn {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 14px;
+  }
+  .home-contact {
+    width: 95vw;
+    padding: 1rem;
+  }
+  .home-contact .title {
+    font-size: 36px;
+  }
+  .home-contact .subtitle {
+    font-size: 14px;
+  }
+  .home-contact .contact-cards {
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .home-contact .contact-cards .card {
+    padding: 1rem;
+  }
+  .home-contact .contact-cards .card img {
+    width: 50px;
+  }
+  .home-contact .contact-cards .card #invert {
+    width: 60px;
+  }
+  .home-contact .contact-cards .card #translate {
+    width: 60px;
+    margin-top: 6px;
+  }
+  .footer {
+    font-size: 12px;
+    margin: 0 0 0.5vw;
+  }
+  .cta-btn {
+    padding: 0.6rem 1rem;
+    font-size: 14px;
+    width: 100%;
+    max-width: 100%;
   }
 }/*# sourceMappingURL=index.css.map */

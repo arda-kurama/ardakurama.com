@@ -1,124 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Arda Kurama</title>
+        <link rel="icon" type="image/x-icon" href="media/favicon.ico" />
+        <link rel="stylesheet" href="landing/index.css" />
+        <script src="utilities/hamburger.js" defer></script>
+        <script src="utilities/typed.js" defer></script>
+        <script src="utilities/particles.js"></script>
+        <script src="utilities/particle-setup.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+        <script
+            src="https://kit.fontawesome.com/d474549b5b.js"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            function toggleCoursework() {
+                const items = document.querySelectorAll(
+                    ".coursework-semester:nth-child(n+3)"
+                );
+                const toggle = document.getElementById("courseworkToggle");
+                const isHidden =
+                    items[0].classList.contains("coursework-hidden");
 
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arda Kurama</title>
-  <link rel="icon" type="image/x-icon" href="media/favicon.ico">
-  <link rel="stylesheet" href="landing/index.css" />
-  <script src="utilities/hamburger.js" defer></script>
-  <script src="utilities/typed.js" defer></script>
-  <script src="utilities/particles.js"></script>
-  <script src="utilities/particle-setup.js" defer></script>
-  <script src="utilities/scrollreveal.js" defer></script>
-  <script src="utilities/swiper-setup.js" defer></script>
-  <script type="module" src="utilities/photoswipe.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-  <script
-    src="https://kit.fontawesome.com/d474549b5b.js"
-    crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="../photoswipe/photoswipe.css" />
-  <script src="https://unpkg.com/scrollreveal"></script>
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+                items.forEach((item) => {
+                    item.classList.toggle("coursework-hidden");
+                });
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-</head>
+                toggle.textContent = isHidden
+                    ? "Show Fewer Courses"
+                    : "Show More Courses";
+            }
+        </script>
+    </head>
 
-<body>
-  
-<div class="navbar">
-  <div class="icons">
-    <a href="index.html" >
-      <img src="../media/main_logo.png" alt="main_logo" />
-    </a>
-  </div>
-  <div class="nav-menu">
-    <a class="nav-item" href="projects.html">Projects</a>
-    <a class="nav-item" href="coursework.html">Coursework</a>
-    <a class="nav-item" href="contact.html">Contact</a>
-  </div>
-  <div class="hamburger">
-    <span class="bar"></span>
-    <span class="bar"></span>
-    <span class="bar"></span>
-  </div>
-</div>  <a id="particles-js" href="#about"></a>
-  <div class="landing">
-    <div class="hero">
-      <div class="title">Hi, I'm <span class="name">Arda Kurama</span></div>
-      <div class="typed-title">
-        <div id="typed-strings">
-          <p>
-            I am a computer science and mathematics student at the University of Notre Dame.
-          </p>
-          <p>Welcome to my portfolio!</p>
+    <body>
+        <div class="navbar">
+            <div class="icons">
+                <a href="index.html">
+                    <img src="../media/main_logo.png" alt="main_logo" />
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a class="nav-item" href="index.html#about">About</a>
+                <a class="nav-item" href="index.html#highlights">Highlights</a>
+                <a class="nav-item" href="index.html#coursework">Coursework</a>
+                <a class="nav-item" href="index.html#contact">Contact</a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
         </div>
-        <span id="typed"></span>
-      </div>
-    </div>
-  </div>
-  <div class="about" id="about">
-    <div class="title">About</div>
-    <div class="body">
-      <div class="text">
-        <img src="media/Arda-Kurama_Headshot.JPG" alt="Arda-Kurama_Headshot" />
-        <div class="subtitle">Hi, my name is Arda Kurama! I am an aspiring software engineer studying computer science and pure math at the University of Notre Dame. When I am not at my computer, I enjoy hiking, snowboarding, and playing the piano!</div>
-      </div>
-      <div class="skills">
-        <div class="skill-row">
-          <div class="skill">
-            <img src="landing/media/html_logo.webp" alt="html_logo" />
-            <p>HTML</p>
-          </div>
-          <div class="skill">
-            <img src="landing/media/C_logo.webp" alt="C_logo" />
-            <p>C</p>
-          </div>
-          <div class="skill">
-            <img src="landing/media/vim_logo.webp" alt="vim_logo" />
-            <p>Vim</p>
-          </div>
+        <a id="particles-js"></a>
+        <div class="landing">
+            <div class="hero">
+                <div class="title">
+                    Hi, I'm <span class="name">Arda Kurama</span>
+                </div>
+                <div class="typed-title">
+                    <div id="typed-strings">
+                        <!-- prettier-ignore -->
+                        <p>I am a computer science and mathematics student at the University of Notre Dame.</p>
+                        <!-- prettier-ignore -->
+                        <p>Welcome to my portfolio!</p>
+                    </div>
+                    <span id="typed"></span>
+                </div>
+            </div>
         </div>
-        <div class="skill-row">
-          <div class="skill">
-            <img src="landing/media/css_logo.webp" alt="css_logo" />
-            <p>CSS</p>
-          </div>
-          <div class="skill">
-            <img src="landing/media/Sass_logo.webp" alt="Sass_logo" />
-            <p>Sass</p>
-          </div>
-          <div class="skill">
-            <img src="landing/media/git_logo.webp" alt="git_logo" />
-            <p>Git</p>
-          </div>
-          <div class="skill">
-            <img src="landing/media/bash_logo.webp" alt="bash_logo" />
-            <p>Bash</p>
-          </div>
+        <div class="about" id="about">
+            <div class="title">About Me</div>
+            <div class="body">
+                <div class="text">
+                    <img
+                        src="media/Arda-Kurama_Headshot.JPG"
+                        alt="Arda-Kurama_Headshot"
+                    />
+                    <div class="subtitle">
+                        CS + Math @ Notre Dame. Building full-stack products and
+                        systems projects. Seeking SWE internships.
+                    </div>
+                    <div class="cta">
+                        <a
+                            class="cta-btn"
+                            href="Arda_Kurama_SWE_Resume_General.pdf"
+                            target="_blank"
+                            >View Resume</a
+                        >
+                    </div>
+                </div>
+                <div class="skills">
+                    <div class="skill">
+                        <img src="/media/ts_logo.png" alt="ts_logo" />
+                        <p>TypeScript</p>
+                    </div>
+                    <div class="skill">
+                        <img src="/media/react_logo.png" alt="react_logo" />
+                        <p>React</p>
+                    </div>
+                    <div class="skill">
+                        <img src="/media/linux_logo.png" alt="linux_logo" />
+                        <p>Linux</p>
+                    </div>
+                    <div class="skill">
+                        <img src="/media/git_logo.png" alt="git_logo" />
+                        <p>Git</p>
+                    </div>
+                    <div class="skill">
+                        <img src="/media/C_logo.webp" alt="C_logo" />
+                        <p>C</p>
+                    </div>
+                    <div class="skill">
+                        <img src="/media/python_logo.webp" alt="python_logo" />
+                        <p>Python</p>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="skill-row">
-          <div class="skill">
-            <img src="landing/media/js_logo.webp" alt="js_logo" />
-            <p>JavaScript</p>
-          </div>
-          <div class="skill">
-            <img src="landing/media/python_logo.webp" alt="python_logo" />
-            <p>Python</p>
-          </div>
-          <div class="skill">
-            <img src="landing/media/vscode_logo.webp" alt="vscode_logo" />
-            <p>VS Code</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer">ardakurama.com &copy 2025 Arda Kurama</div>
-</body>
 
+        <div class="highlights" id="highlights">
+            <div class="title">Pinned Highlights</div>
+            <div class="highlight">
+                <h3>Promptly</h3>
+                <p>
+                    AI-native coding and interview practice platform. Currently
+                    in development.
+                </p>
+                <p class="stack">React, TypeScript, Go, Docker</p>
+                <div class="links">
+                    <a
+                        class="cta-btn"
+                        href="https://github.com/arda-kurama/promptly"
+                        target="_blank"
+                        >GitHub (private)</a
+                    >
+                </div>
+            </div>
+            <div class="highlight">
+                <h3>DineND</h3>
+                <p>Mobile app for ND campus dining info and meal planning.</p>
+                <p class="stack">
+                    React Native, TypeScript, Python, Flask, AWS Lambda
+                </p>
+                <div class="links">
+                    <a
+                        class="cta-btn"
+                        href="https://github.com/arda-kurama/dine-nd"
+                        target="_blank"
+                        >GitHub</a
+                    >
+                    <a
+                        class="cta-btn"
+                        href="https://apps.apple.com/us/app/dinend/id6747730251"
+                        target="_blank"
+                        >App Store</a
+                    >
+                </div>
+            </div>
+        </div>
+
+        <div class="coursework-preview" id="coursework">
+            <div class="title">Relevant Coursework</div>
+            <div class="subtitle">
+                Core CS and Math courses. Click course codes to view handwritten
+                notes.
+            </div>
+
+            <div class="coursework-content">
+                <div class="coursework-semester">
+                    <h4>Spring 2026</h4>
+                    <ul class="course-list">
+                        <li>CSE 40113: Design and Analysis of Algorithms</li>
+                        <li>CSE 40771: Distributed Systems</li>
+                        <li>CSE 40647: Data Science</li>
+                        <li>MATH 30530: Probability</li>
+                    </ul>
+                </div>
+
+                <div class="coursework-semester">
+                    <h4>Fall 2025</h4>
+                    <ul class="course-list">
+                        <li>
+                            <a
+                                href="/notes/fa25_operating_systems.pdf"
+                                target="_blank"
+                                >CSE 30124: Operating Systems
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/notes/fa25_computer_architecture.pdf"
+                                target="_blank"
+                                >CSE 30151: Computer Architecture
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/notes/fa25_theory_of_computing.pdf"
+                                target="_blank"
+                                >CSE 30321: Theory of Computing
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/notes/fa25_artificial_intelligence.pdf"
+                                target="_blank"
+                                >MATH 30124: Introduction to Artificial
+                                Intelligence
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="coursework-semester coursework-hidden">
+                    <h4>Spring 2025</h4>
+                    <ul class="course-list">
+                        <li>
+                            <a href="/notes/sp25_algebra.pdf" target="_blank"
+                                >MATH 30710: Algebra
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/notes/sp25_programming_paradigms.pdf"
+                                target="_blank"
+                                >CSE 30332: Programming Paradigms
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/notes/sp25_programming_challenges.pdf"
+                                target="_blank"
+                                >CSE 30872: Programming Challenges
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="/notes/sp25_logic_design.pdf"
+                                target="_blank"
+                                >CSE 20221: Logic Design and Sequential Circuits
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="coursework-semester coursework-hidden">
+                    <h4>Fall 2024</h4>
+                    <ul class="course-list">
+                        <li>
+                            <a
+                                href="/notes/fa24_data_structures.pdf"
+                                target="_blank"
+                                >CSE 20312: Data Structures</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="/notes/fa24_systems_programming.pdf"
+                                target="_blank"
+                                >CSE 20289: Systems Programming</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="/notes/fa24_discrete_math.pdf"
+                                target="_blank"
+                                >CSE 20110: Discrete Mathematics</a
+                            >
+                        </li>
+                        <li>
+                            <a href="/notes/fa24_physics_II.pdf" target="_blank"
+                                >PHYS 10320: Engineering Physics II: E&M</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="coursework-semester coursework-hidden">
+                    <h4>Spring 2024</h4>
+                    <ul class="course-list">
+                        <li>
+                            <a
+                                href="/notes/sp24_linear_algebra.pdf"
+                                target="_blank"
+                                >MATH 20580: Intro to Linear Algebra and Diff
+                                Eqn</a
+                            >
+                        </li>
+                        <li>
+                            <a href="/notes/sp24_fund_comp.pdf" target="_blank"
+                                >CSE 20311: Fundamentals of Computing</a
+                            >
+                        </li>
+                        <li>
+                            <a href="/notes/sp24_physics_I.pdf" target="_blank"
+                                >PHYS 10310: Engineering Physics I: Mechanics</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="coursework-semester coursework-hidden">
+                    <h4>Fall 2023</h4>
+                    <ul class="course-list">
+                        <li>
+                            <a
+                                href="/notes/fa23_calculus_III.pdf"
+                                target="_blank"
+                                >MATH 20550: Calculus III</a
+                            >
+                        </li>
+                        <li>
+                            <a href="/notes/fa23_chemistry.pdf" target="_blank"
+                                >CHEM 10171: Intro to Chemical Principles</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cta">
+                <button
+                    class="cta-btn coursework-toggle"
+                    id="courseworkToggle"
+                    onclick="toggleCoursework()"
+                >
+                    Show More Courses
+                </button>
+            </div>
+        </div>
+
+        <div class="youtube">
+            <div class="title">YouTube</div>
+            <div class="subtitle">CS, music, and creative projects.</div>
+
+            <div class="youtube-channels">
+                <div class="channel">
+                    <img
+                        src="media/greatforest_logo.png"
+                        alt="Great Forest"
+                        class="channel-profile"
+                    />
+                    <h4>Great Forest</h4>
+                    <p>CS commentaries and coding deep dives.</p>
+                    <a
+                        class="cta-btn"
+                        href="https://www.youtube.com/@greatforest5913"
+                        target="_blank"
+                        >View Channel</a
+                    >
+                </div>
+
+                <div class="channel">
+                    <img
+                        src="media/ardakurama_logo.jpg"
+                        alt="Arda Kurama"
+                        class="channel-profile"
+                    />
+                    <h4>Arda Kurama</h4>
+                    <p>Classical piano performances and competitions.</p>
+                    <a
+                        class="cta-btn"
+                        href="https://www.youtube.com/@ardakurama"
+                        target="_blank"
+                        >View Channel</a
+                    >
+                </div>
+
+                <div class="channel">
+                    <img
+                        src="media/clart_logo.png"
+                        alt="clart"
+                        class="channel-profile"
+                    />
+                    <h4>clart</h4>
+                    <p>Old Minecraft commentaries and challenges.</p>
+                    <a
+                        class="cta-btn"
+                        href="https://www.youtube.com/@clart"
+                        target="_blank"
+                        >View Channel</a
+                    >
+                </div>
+            </div>
+        </div>
+
+        <div class="home-contact" id="contact">
+            <div class="title">Contact</div>
+            <div class="subtitle">Contact me wherever is most convenient.</div>
+
+            <div class="contact-cards">
+                <a
+                    class="card"
+                    href="mailto:ardakurama@gmail.com"
+                    target="_blank"
+                >
+                    <img
+                        id="translate"
+                        src="media/gmail_logo.webp"
+                        alt="gmail_logo"
+                    />
+                </a>
+                <a
+                    class="card"
+                    href="https://github.com/arda-kurama"
+                    target="_blank"
+                >
+                    <img
+                        id="invert"
+                        src="media/github_logo.webp"
+                        alt="github_logo"
+                    />
+                </a>
+                <a
+                    class="card"
+                    href="https://www.linkedin.com/in/ardakurama/"
+                    target="_blank"
+                >
+                    <img src="media/linkedin_logo.webp" alt="linkedin_logo" />
+                </a>
+                <a
+                    class="card"
+                    href="https://nd.joinhandshake.com/profiles/ardakurama"
+                    target="_blank"
+                >
+                    <img src="media/handshake_logo.webp" alt="handshake_logo" />
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">ardakurama.com &copy 2026 Arda Kurama</div>
+    </body>
 </html>
