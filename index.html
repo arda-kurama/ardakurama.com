@@ -4,6 +4,10 @@
         <meta charset="UTF-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Arda Kurama's software engineering portfolio, projects, coursework, and contact information."
+        />
         <title>Arda Kurama</title>
         <link rel="icon" type="image/x-icon" href="media/favicon.ico" />
         <link rel="stylesheet" href="index.css" />
@@ -12,10 +16,6 @@
         <script src="utilities/particles.js"></script>
         <script src="utilities/particle-setup.js" defer></script>
         <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-        <script
-            src="https://kit.fontawesome.com/d474549b5b.js"
-            crossorigin="anonymous"
-        ></script>
         <script>
             function toggleCoursework() {
                 const items = document.querySelectorAll(
@@ -32,35 +32,42 @@
                 toggle.textContent = isHidden
                     ? "Show Fewer Courses"
                     : "Show More Courses";
+                toggle.setAttribute("aria-expanded", String(isHidden));
             }
         </script>
     </head>
 
     <body>
-        <div class="navbar">
+        <nav class="navbar" aria-label="Primary navigation">
             <div class="icons">
-                <a href="index.html">
-                    <img src="../media/main_logo.png" alt="main_logo" />
+                <a href="index.html" aria-label="Arda Kurama home">
+                    <img src="media/main_logo.png" alt="" />
                 </a>
             </div>
-            <div class="nav-menu">
+            <div class="nav-menu" id="navMenu">
                 <a class="nav-item" href="index.html#about">About</a>
                 <a class="nav-item" href="index.html#highlights">Highlights</a>
                 <a class="nav-item" href="index.html#coursework">Coursework</a>
                 <a class="nav-item" href="index.html#contact">Contact</a>
             </div>
-            <div class="hamburger">
+            <button
+                class="hamburger"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navMenu"
+            >
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
-        </div>
-        <a id="particles-js"></a>
-        <div class="landing">
+            </button>
+        </nav>
+        <div id="particles-js" aria-hidden="true"></div>
+        <header class="landing">
             <div class="hero">
-                <div class="title">
+                <h1 class="title">
                     Hi, I'm <span class="name">Arda Kurama</span>
-                </div>
+                </h1>
                 <div class="typed-title">
                     <div id="typed-strings">
                         <!-- prettier-ignore -->
@@ -71,14 +78,15 @@
                     <span id="typed"></span>
                 </div>
             </div>
-        </div>
-        <div class="section-panel about" id="about">
-            <div class="section-title">About Me</div>
+        </header>
+        <main>
+        <section class="section-panel about" id="about">
+            <h2 class="section-title">About Me</h2>
             <div class="body">
                 <div class="surface-card text">
                     <img
                         src="media/Arda-Kurama_Headshot.JPG"
-                        alt="Arda-Kurama_Headshot"
+                        alt="Arda Kurama"
                     />
                     <div class="subtitle">
                         CS + Math @ Notre Dame. Building full-stack products and
@@ -120,11 +128,12 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="section-panel highlights" id="highlights">
-            <div class="section-title">Pinned Highlights</div>
-            <div class="surface-card highlight">
+        <section class="section-panel highlights" id="highlights">
+            <h2 class="section-title">Pinned Highlights</h2>
+            <div class="highlights-grid">
+            <article class="surface-card interactive-card highlight">
                 <h3>Promptly</h3>
                 <p>
                     AI-native coding and interview practice platform. Currently
@@ -139,8 +148,8 @@
                         >GitHub (private)</a
                     >
                 </div>
-            </div>
-            <div class="surface-card highlight">
+            </article>
+            <article class="surface-card interactive-card highlight">
                 <h3>DineND</h3>
                 <p>Mobile app for ND campus dining info and meal planning.</p>
                 <p class="stack">
@@ -160,17 +169,18 @@
                         >App Store</a
                     >
                 </div>
+            </article>
             </div>
-        </div>
+        </section>
 
-        <div class="section-panel coursework-preview" id="coursework">
-            <div class="section-title">Relevant Coursework</div>
-            <div class="section-subtitle">
+        <section class="section-panel coursework-preview" id="coursework">
+            <h2 class="section-title">Relevant Coursework</h2>
+            <p class="section-subtitle">
                 Core CS and Math courses. Click course codes to view handwritten
                 notes.
-            </div>
+            </p>
 
-            <div class="coursework-content">
+            <div class="coursework-content" id="courseworkContent">
                 <div class="coursework-semester">
                     <h4>Spring 2026</h4>
                     <ul class="course-list">
@@ -328,20 +338,22 @@
                     class="cta-btn coursework-toggle"
                     id="courseworkToggle"
                     onclick="toggleCoursework()"
+                    aria-expanded="false"
+                    aria-controls="courseworkContent"
                 >
                     Show More Courses
                 </button>
             </div>
-        </div>
+        </section>
 
-        <div class="section-panel youtube">
-            <div class="section-title">YouTube</div>
-            <div class="section-subtitle">
+        <section class="section-panel youtube" id="youtube">
+            <h2 class="section-title">YouTube</h2>
+            <p class="section-subtitle">
                 CS, music, and creative projects.
-            </div>
+            </p>
 
             <div class="youtube-channels">
-                <div class="surface-card channel">
+                <article class="surface-card interactive-card channel">
                     <img
                         src="media/greatforest_logo.png"
                         alt="Great Forest"
@@ -355,9 +367,9 @@
                         target="_blank"
                         >View Channel</a
                     >
-                </div>
+                </article>
 
-                <div class="surface-card channel">
+                <article class="surface-card interactive-card channel">
                     <img
                         src="media/ardakurama_logo.jpg"
                         alt="Arda Kurama"
@@ -371,9 +383,9 @@
                         target="_blank"
                         >View Channel</a
                     >
-                </div>
+                </article>
 
-                <div class="surface-card channel">
+                <article class="surface-card interactive-card channel">
                     <img
                         src="media/clart_logo.png"
                         alt="clart"
@@ -387,21 +399,21 @@
                         target="_blank"
                         >View Channel</a
                     >
-                </div>
+                </article>
             </div>
-        </div>
+        </section>
 
-        <div class="section-panel home-contact" id="contact">
-            <div class="section-title">Contact</div>
-            <div class="section-subtitle">
+        <section class="section-panel home-contact" id="contact">
+            <h2 class="section-title">Contact</h2>
+            <p class="section-subtitle">
                 Contact me wherever is most convenient.
-            </div>
+            </p>
 
             <div class="contact-cards">
                 <a
                     class="surface-card interactive-card card"
                     href="mailto:ardakurama@gmail.com"
-                    target="_blank"
+                    aria-label="Email Arda Kurama"
                 >
                     <img
                         id="translate"
@@ -413,6 +425,8 @@
                     class="surface-card interactive-card card"
                     href="https://github.com/arda-kurama"
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Arda Kurama on GitHub"
                 >
                     <img
                         id="invert"
@@ -424,6 +438,8 @@
                     class="surface-card interactive-card card"
                     href="https://www.linkedin.com/in/ardakurama/"
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Arda Kurama on LinkedIn"
                 >
                     <img src="media/linkedin_logo.webp" alt="linkedin_logo" />
                 </a>
@@ -431,12 +447,15 @@
                     class="surface-card interactive-card card"
                     href="https://nd.joinhandshake.com/profiles/ardakurama"
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Arda Kurama on Handshake"
                 >
                     <img src="media/handshake_logo.webp" alt="handshake_logo" />
                 </a>
             </div>
-        </div>
+        </section>
+        </main>
 
-        <div class="footer">ardakurama.com &copy 2026 Arda Kurama</div>
+        <footer class="footer">ardakurama.com &copy; 2026 Arda Kurama</footer>
     </body>
 </html>
