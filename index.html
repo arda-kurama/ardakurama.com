@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
         />
         <title>Arda Kurama</title>
         <link rel="icon" type="image/x-icon" href="media/favicon.ico" />
-        <link rel="stylesheet" href="index.css?v=tesseract-2" />
+        <link rel="stylesheet" href="index.css?v=skills-1" />
         <script src="utilities/hamburger.js" defer></script>
         <script src="utilities/typed.js" defer></script>
         <script src="utilities/tesseracts.js?v=tesseract-2" defer></script>
@@ -18,7 +18,7 @@
         <script>
             function toggleCoursework() {
                 const items = document.querySelectorAll(
-                    ".coursework-semester:nth-child(n+3)"
+                    ".coursework-semester:nth-child(n+3)",
                 );
                 const toggle = document.getElementById("courseworkToggle");
                 const isHidden =
@@ -79,380 +79,391 @@
             </div>
         </header>
         <main>
-        <section class="section-panel about" id="about">
-            <h2 class="section-title">About Me</h2>
-            <div class="body">
-                <div class="surface-card text">
-                    <img
-                        src="media/Arda-Kurama_Headshot.JPG"
-                        alt="Arda Kurama"
-                    />
-                    <div class="subtitle">
-                        CS + Math @ Notre Dame. Building full-stack products and
-                        systems projects. Seeking SWE internships.
+            <section class="section-panel about" id="about">
+                <h2 class="section-title">About Me</h2>
+                <div class="body">
+                    <div class="surface-card text">
+                        <img
+                            src="media/arda_kurama_headshot.png"
+                            alt="Portrait of Arda Kurama"
+                        />
+                        <div class="subtitle">
+                            Hey, I'm Arda. I was an SDE Intern at Amazon last
+                            summer, and now I'm looking for full-time
+                            engineering roles. Here's some cool stuff I've
+                            worked on beyond what's in my resume.
+                        </div>
                     </div>
-                    <div class="cta">
+                    <div class="skills">
+                        <div class="surface-card interactive-card skill">
+                            <img src="/media/C_logo.webp" alt="C" />
+                        </div>
+                        <div class="surface-card interactive-card skill">
+                            <img src="/media/java_logo.png" alt="Java" />
+                        </div>
+                        <div class="surface-card interactive-card skill">
+                            <img src="/media/linux_logo.png" alt="Linux" />
+                        </div>
+                        <div class="surface-card interactive-card skill">
+                            <img src="/media/git_logo.png" alt="Git" />
+                        </div>
+                        <div class="surface-card interactive-card skill">
+                            <img src="/media/aws_logo.png" alt="AWS" />
+                        </div>
+                        <div class="surface-card interactive-card skill">
+                            <img src="/media/python_logo.webp" alt="Python" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-panel highlights" id="highlights">
+                <h2 class="section-title">Pinned Highlights</h2>
+                <div class="highlights-grid">
+                    <article class="surface-card interactive-card highlight">
+                        <h3>Promptly</h3>
+                        <p>
+                            AI-native coding and interview practice platform.
+                            Currently in development.
+                        </p>
+                        <p class="stack">React, TypeScript, Go, Docker</p>
+                        <div class="links">
+                            <a
+                                class="cta-btn"
+                                href="https://github.com/arda-kurama/promptly"
+                                target="_blank"
+                                >GitHub (private)</a
+                            >
+                        </div>
+                    </article>
+                    <article class="surface-card interactive-card highlight">
+                        <h3>DineND</h3>
+                        <p>
+                            Mobile app for ND campus dining info and meal
+                            planning.
+                        </p>
+                        <p class="stack">
+                            React Native, TypeScript, Python, Flask, AWS Lambda
+                        </p>
+                        <div class="links">
+                            <a
+                                class="cta-btn"
+                                href="https://github.com/arda-kurama/dine-nd"
+                                target="_blank"
+                                >GitHub</a
+                            >
+                            <a
+                                class="cta-btn"
+                                href="https://apps.apple.com/us/app/dinend/id6747730251"
+                                target="_blank"
+                                >App Store</a
+                            >
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-panel coursework-preview" id="coursework">
+                <h2 class="section-title">Relevant Coursework</h2>
+                <p class="section-subtitle">
+                    Core CS and Math courses. Click course codes to view
+                    handwritten notes.
+                </p>
+
+                <div class="coursework-content" id="courseworkContent">
+                    <div class="coursework-semester">
+                        <h4>Spring 2026</h4>
+                        <ul class="course-list">
+                            <li>
+                                CSE 40113: Design and Analysis of Algorithms
+                            </li>
+                            <li>CSE 40771: Distributed Systems</li>
+                            <li>CSE 40647: Data Science</li>
+                            <li>MATH 30530: Probability</li>
+                        </ul>
+                    </div>
+
+                    <div class="coursework-semester">
+                        <h4>Fall 2025</h4>
+                        <ul class="course-list">
+                            <li>
+                                <a
+                                    href="/notes/fa25_operating_systems.pdf"
+                                    target="_blank"
+                                    >CSE 30124: Operating Systems
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/fa25_computer_architecture.pdf"
+                                    target="_blank"
+                                    >CSE 30151: Computer Architecture
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/fa25_theory_of_computing.pdf"
+                                    target="_blank"
+                                    >CSE 30321: Theory of Computing
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/fa25_artificial_intelligence.pdf"
+                                    target="_blank"
+                                    >MATH 30124: Introduction to Artificial
+                                    Intelligence
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="coursework-semester coursework-hidden">
+                        <h4>Spring 2025</h4>
+                        <ul class="course-list">
+                            <li>
+                                <a
+                                    href="/notes/sp25_algebra.pdf"
+                                    target="_blank"
+                                    >MATH 30710: Algebra
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/sp25_programming_paradigms.pdf"
+                                    target="_blank"
+                                    >CSE 30332: Programming Paradigms
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/sp25_programming_challenges.pdf"
+                                    target="_blank"
+                                    >CSE 30872: Programming Challenges
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/sp25_logic_design.pdf"
+                                    target="_blank"
+                                    >CSE 20221: Logic Design and Sequential
+                                    Circuits
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="coursework-semester coursework-hidden">
+                        <h4>Fall 2024</h4>
+                        <ul class="course-list">
+                            <li>
+                                <a
+                                    href="/notes/fa24_data_structures.pdf"
+                                    target="_blank"
+                                    >CSE 20312: Data Structures</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/fa24_systems_programming.pdf"
+                                    target="_blank"
+                                    >CSE 20289: Systems Programming</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/fa24_discrete_math.pdf"
+                                    target="_blank"
+                                    >CSE 20110: Discrete Mathematics</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/fa24_physics_II.pdf"
+                                    target="_blank"
+                                    >PHYS 10320: Engineering Physics II: E&M</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="coursework-semester coursework-hidden">
+                        <h4>Spring 2024</h4>
+                        <ul class="course-list">
+                            <li>
+                                <a
+                                    href="/notes/sp24_linear_algebra.pdf"
+                                    target="_blank"
+                                    >MATH 20580: Intro to Linear Algebra and
+                                    Diff Eqn</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/sp24_fund_comp.pdf"
+                                    target="_blank"
+                                    >CSE 20311: Fundamentals of Computing</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/sp24_physics_I.pdf"
+                                    target="_blank"
+                                    >PHYS 10310: Engineering Physics I:
+                                    Mechanics</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="coursework-semester coursework-hidden">
+                        <h4>Fall 2023</h4>
+                        <ul class="course-list">
+                            <li>
+                                <a
+                                    href="/notes/fa23_calculus_III.pdf"
+                                    target="_blank"
+                                    >MATH 20550: Calculus III</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="/notes/fa23_chemistry.pdf"
+                                    target="_blank"
+                                    >CHEM 10171: Intro to Chemical Principles</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="cta">
+                    <button
+                        class="cta-btn coursework-toggle"
+                        id="courseworkToggle"
+                        onclick="toggleCoursework()"
+                        aria-expanded="false"
+                        aria-controls="courseworkContent"
+                    >
+                        Show More Courses
+                    </button>
+                </div>
+            </section>
+
+            <section class="section-panel youtube" id="youtube">
+                <h2 class="section-title">YouTube</h2>
+                <p class="section-subtitle">
+                    CS, music, and creative projects.
+                </p>
+
+                <div class="youtube-channels">
+                    <article class="surface-card interactive-card channel">
+                        <img
+                            src="media/greatforest_logo.png"
+                            alt="Great Forest"
+                            class="channel-profile"
+                        />
+                        <h4>Great Forest</h4>
+                        <p>CS commentaries and coding deep dives.</p>
                         <a
                             class="cta-btn"
-                            href="Arda_Kurama_SWE_Resume_General.pdf"
+                            href="https://www.youtube.com/@greatforest5913"
                             target="_blank"
-                            >View Resume</a
+                            >View Channel</a
                         >
-                    </div>
-                </div>
-                <div class="skills">
-                    <div class="surface-card interactive-card skill">
-                        <img src="/media/ts_logo.png" alt="ts_logo" />
-                        <p>TypeScript</p>
-                    </div>
-                    <div class="surface-card interactive-card skill">
-                        <img src="/media/react_logo.png" alt="react_logo" />
-                        <p>React</p>
-                    </div>
-                    <div class="surface-card interactive-card skill">
-                        <img src="/media/linux_logo.png" alt="linux_logo" />
-                        <p>Linux</p>
-                    </div>
-                    <div class="surface-card interactive-card skill">
-                        <img src="/media/git_logo.png" alt="git_logo" />
-                        <p>Git</p>
-                    </div>
-                    <div class="surface-card interactive-card skill">
-                        <img src="/media/C_logo.webp" alt="C_logo" />
-                        <p>C</p>
-                    </div>
-                    <div class="surface-card interactive-card skill">
-                        <img src="/media/python_logo.webp" alt="python_logo" />
-                        <p>Python</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+                    </article>
 
-        <section class="section-panel highlights" id="highlights">
-            <h2 class="section-title">Pinned Highlights</h2>
-            <div class="highlights-grid">
-            <article class="surface-card interactive-card highlight">
-                <h3>Promptly</h3>
-                <p>
-                    AI-native coding and interview practice platform. Currently
-                    in development.
+                    <article class="surface-card interactive-card channel">
+                        <img
+                            src="media/ardakurama_logo.jpg"
+                            alt="Arda Kurama"
+                            class="channel-profile"
+                        />
+                        <h4>Arda Kurama</h4>
+                        <p>Classical piano performances and competitions.</p>
+                        <a
+                            class="cta-btn"
+                            href="https://www.youtube.com/@ardakurama"
+                            target="_blank"
+                            >View Channel</a
+                        >
+                    </article>
+
+                    <article class="surface-card interactive-card channel">
+                        <img
+                            src="media/clart_logo.png"
+                            alt="clart"
+                            class="channel-profile"
+                        />
+                        <h4>clart</h4>
+                        <p>Old Minecraft commentaries and challenges.</p>
+                        <a
+                            class="cta-btn"
+                            href="https://www.youtube.com/@clart"
+                            target="_blank"
+                            >View Channel</a
+                        >
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-panel home-contact" id="contact">
+                <h2 class="section-title">Contact</h2>
+                <p class="section-subtitle">
+                    Contact me wherever is most convenient.
                 </p>
-                <p class="stack">React, TypeScript, Go, Docker</p>
-                <div class="links">
+
+                <div class="contact-cards">
                     <a
-                        class="cta-btn"
-                        href="https://github.com/arda-kurama/promptly"
-                        target="_blank"
-                        >GitHub (private)</a
+                        class="surface-card interactive-card card"
+                        href="mailto:ardakurama@gmail.com"
+                        aria-label="Email Arda Kurama"
                     >
-                </div>
-            </article>
-            <article class="surface-card interactive-card highlight">
-                <h3>DineND</h3>
-                <p>Mobile app for ND campus dining info and meal planning.</p>
-                <p class="stack">
-                    React Native, TypeScript, Python, Flask, AWS Lambda
-                </p>
-                <div class="links">
+                        <img
+                            id="translate"
+                            src="media/gmail_logo.webp"
+                            alt="gmail_logo"
+                        />
+                    </a>
                     <a
-                        class="cta-btn"
-                        href="https://github.com/arda-kurama/dine-nd"
+                        class="surface-card interactive-card card"
+                        href="https://github.com/arda-kurama"
                         target="_blank"
-                        >GitHub</a
+                        rel="noopener noreferrer"
+                        aria-label="Arda Kurama on GitHub"
                     >
+                        <img
+                            id="invert"
+                            src="media/github_logo.webp"
+                            alt="github_logo"
+                        />
+                    </a>
                     <a
-                        class="cta-btn"
-                        href="https://apps.apple.com/us/app/dinend/id6747730251"
+                        class="surface-card interactive-card card"
+                        href="https://www.linkedin.com/in/ardakurama/"
                         target="_blank"
-                        >App Store</a
+                        rel="noopener noreferrer"
+                        aria-label="Arda Kurama on LinkedIn"
                     >
-                </div>
-            </article>
-            </div>
-        </section>
-
-        <section class="section-panel coursework-preview" id="coursework">
-            <h2 class="section-title">Relevant Coursework</h2>
-            <p class="section-subtitle">
-                Core CS and Math courses. Click course codes to view handwritten
-                notes.
-            </p>
-
-            <div class="coursework-content" id="courseworkContent">
-                <div class="coursework-semester">
-                    <h4>Spring 2026</h4>
-                    <ul class="course-list">
-                        <li>CSE 40113: Design and Analysis of Algorithms</li>
-                        <li>CSE 40771: Distributed Systems</li>
-                        <li>CSE 40647: Data Science</li>
-                        <li>MATH 30530: Probability</li>
-                    </ul>
-                </div>
-
-                <div class="coursework-semester">
-                    <h4>Fall 2025</h4>
-                    <ul class="course-list">
-                        <li>
-                            <a
-                                href="/notes/fa25_operating_systems.pdf"
-                                target="_blank"
-                                >CSE 30124: Operating Systems
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="/notes/fa25_computer_architecture.pdf"
-                                target="_blank"
-                                >CSE 30151: Computer Architecture
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="/notes/fa25_theory_of_computing.pdf"
-                                target="_blank"
-                                >CSE 30321: Theory of Computing
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="/notes/fa25_artificial_intelligence.pdf"
-                                target="_blank"
-                                >MATH 30124: Introduction to Artificial
-                                Intelligence
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="coursework-semester coursework-hidden">
-                    <h4>Spring 2025</h4>
-                    <ul class="course-list">
-                        <li>
-                            <a href="/notes/sp25_algebra.pdf" target="_blank"
-                                >MATH 30710: Algebra
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="/notes/sp25_programming_paradigms.pdf"
-                                target="_blank"
-                                >CSE 30332: Programming Paradigms
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="/notes/sp25_programming_challenges.pdf"
-                                target="_blank"
-                                >CSE 30872: Programming Challenges
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="/notes/sp25_logic_design.pdf"
-                                target="_blank"
-                                >CSE 20221: Logic Design and Sequential Circuits
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="coursework-semester coursework-hidden">
-                    <h4>Fall 2024</h4>
-                    <ul class="course-list">
-                        <li>
-                            <a
-                                href="/notes/fa24_data_structures.pdf"
-                                target="_blank"
-                                >CSE 20312: Data Structures</a
-                            >
-                        </li>
-                        <li>
-                            <a
-                                href="/notes/fa24_systems_programming.pdf"
-                                target="_blank"
-                                >CSE 20289: Systems Programming</a
-                            >
-                        </li>
-                        <li>
-                            <a
-                                href="/notes/fa24_discrete_math.pdf"
-                                target="_blank"
-                                >CSE 20110: Discrete Mathematics</a
-                            >
-                        </li>
-                        <li>
-                            <a href="/notes/fa24_physics_II.pdf" target="_blank"
-                                >PHYS 10320: Engineering Physics II: E&M</a
-                            >
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="coursework-semester coursework-hidden">
-                    <h4>Spring 2024</h4>
-                    <ul class="course-list">
-                        <li>
-                            <a
-                                href="/notes/sp24_linear_algebra.pdf"
-                                target="_blank"
-                                >MATH 20580: Intro to Linear Algebra and Diff
-                                Eqn</a
-                            >
-                        </li>
-                        <li>
-                            <a href="/notes/sp24_fund_comp.pdf" target="_blank"
-                                >CSE 20311: Fundamentals of Computing</a
-                            >
-                        </li>
-                        <li>
-                            <a href="/notes/sp24_physics_I.pdf" target="_blank"
-                                >PHYS 10310: Engineering Physics I: Mechanics</a
-                            >
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="coursework-semester coursework-hidden">
-                    <h4>Fall 2023</h4>
-                    <ul class="course-list">
-                        <li>
-                            <a
-                                href="/notes/fa23_calculus_III.pdf"
-                                target="_blank"
-                                >MATH 20550: Calculus III</a
-                            >
-                        </li>
-                        <li>
-                            <a href="/notes/fa23_chemistry.pdf" target="_blank"
-                                >CHEM 10171: Intro to Chemical Principles</a
-                            >
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="cta">
-                <button
-                    class="cta-btn coursework-toggle"
-                    id="courseworkToggle"
-                    onclick="toggleCoursework()"
-                    aria-expanded="false"
-                    aria-controls="courseworkContent"
-                >
-                    Show More Courses
-                </button>
-            </div>
-        </section>
-
-        <section class="section-panel youtube" id="youtube">
-            <h2 class="section-title">YouTube</h2>
-            <p class="section-subtitle">
-                CS, music, and creative projects.
-            </p>
-
-            <div class="youtube-channels">
-                <article class="surface-card interactive-card channel">
-                    <img
-                        src="media/greatforest_logo.png"
-                        alt="Great Forest"
-                        class="channel-profile"
-                    />
-                    <h4>Great Forest</h4>
-                    <p>CS commentaries and coding deep dives.</p>
+                        <img
+                            src="media/linkedin_logo.webp"
+                            alt="linkedin_logo"
+                        />
+                    </a>
                     <a
-                        class="cta-btn"
-                        href="https://www.youtube.com/@greatforest5913"
+                        class="surface-card interactive-card card"
+                        href="https://nd.joinhandshake.com/profiles/ardakurama"
                         target="_blank"
-                        >View Channel</a
+                        rel="noopener noreferrer"
+                        aria-label="Arda Kurama on Handshake"
                     >
-                </article>
-
-                <article class="surface-card interactive-card channel">
-                    <img
-                        src="media/ardakurama_logo.jpg"
-                        alt="Arda Kurama"
-                        class="channel-profile"
-                    />
-                    <h4>Arda Kurama</h4>
-                    <p>Classical piano performances and competitions.</p>
-                    <a
-                        class="cta-btn"
-                        href="https://www.youtube.com/@ardakurama"
-                        target="_blank"
-                        >View Channel</a
-                    >
-                </article>
-
-                <article class="surface-card interactive-card channel">
-                    <img
-                        src="media/clart_logo.png"
-                        alt="clart"
-                        class="channel-profile"
-                    />
-                    <h4>clart</h4>
-                    <p>Old Minecraft commentaries and challenges.</p>
-                    <a
-                        class="cta-btn"
-                        href="https://www.youtube.com/@clart"
-                        target="_blank"
-                        >View Channel</a
-                    >
-                </article>
-            </div>
-        </section>
-
-        <section class="section-panel home-contact" id="contact">
-            <h2 class="section-title">Contact</h2>
-            <p class="section-subtitle">
-                Contact me wherever is most convenient.
-            </p>
-
-            <div class="contact-cards">
-                <a
-                    class="surface-card interactive-card card"
-                    href="mailto:ardakurama@gmail.com"
-                    aria-label="Email Arda Kurama"
-                >
-                    <img
-                        id="translate"
-                        src="media/gmail_logo.webp"
-                        alt="gmail_logo"
-                    />
-                </a>
-                <a
-                    class="surface-card interactive-card card"
-                    href="https://github.com/arda-kurama"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Arda Kurama on GitHub"
-                >
-                    <img
-                        id="invert"
-                        src="media/github_logo.webp"
-                        alt="github_logo"
-                    />
-                </a>
-                <a
-                    class="surface-card interactive-card card"
-                    href="https://www.linkedin.com/in/ardakurama/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Arda Kurama on LinkedIn"
-                >
-                    <img src="media/linkedin_logo.webp" alt="linkedin_logo" />
-                </a>
-                <a
-                    class="surface-card interactive-card card"
-                    href="https://nd.joinhandshake.com/profiles/ardakurama"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Arda Kurama on Handshake"
-                >
-                    <img src="media/handshake_logo.webp" alt="handshake_logo" />
-                </a>
-            </div>
-        </section>
+                        <img
+                            src="media/handshake_logo.webp"
+                            alt="handshake_logo"
+                        />
+                    </a>
+                </div>
+            </section>
         </main>
 
         <footer class="footer">ardakurama.com &copy; 2026 Arda Kurama</footer>
