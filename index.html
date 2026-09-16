@@ -10,8 +10,9 @@
         />
         <title>Arda Kurama</title>
         <link rel="icon" type="image/x-icon" href="media/favicon.ico" />
-        <link rel="stylesheet" href="index.css?v=skills-1" />
+        <link rel="stylesheet" href="index.css?v=accordion-2" />
         <script src="utilities/hamburger.js" defer></script>
+        <script src="utilities/accordion.js?v=accordion-3" defer></script>
         <script src="utilities/typed.js" defer></script>
         <script src="utilities/tesseracts.js?v=tesseract-2" defer></script>
         <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
@@ -45,8 +46,9 @@
             </div>
             <div class="nav-menu" id="navMenu">
                 <a class="nav-item" href="index.html#about">About</a>
-                <a class="nav-item" href="index.html#highlights">Highlights</a>
+                <a class="nav-item" href="index.html#projects">Projects</a>
                 <a class="nav-item" href="index.html#coursework">Coursework</a>
+                <a class="nav-item" href="index.html#youtube">YouTube</a>
                 <a class="nav-item" href="index.html#contact">Contact</a>
             </div>
             <button
@@ -79,98 +81,275 @@
             </div>
         </header>
         <main>
-            <section class="section-panel about" id="about">
-                <h2 class="section-title">About Me</h2>
-                <div class="body">
-                    <div class="surface-card text">
-                        <img
-                            src="media/arda_kurama_headshot.png"
-                            alt="Portrait of Arda Kurama"
-                        />
-                        <div class="subtitle">
-                            Hey, I'm Arda. I was an SDE Intern at Amazon last
-                            summer, and now I'm looking for full-time
-                            engineering roles. Here's some cool stuff I've
-                            worked on beyond what's in my resume.
-                        </div>
-                    </div>
-                    <div class="skills">
-                        <div class="surface-card interactive-card skill">
-                            <img src="/media/C_logo.webp" alt="C" />
-                        </div>
-                        <div class="surface-card interactive-card skill">
-                            <img src="/media/java_logo.png" alt="Java" />
-                        </div>
-                        <div class="surface-card interactive-card skill">
-                            <img src="/media/linux_logo.png" alt="Linux" />
-                        </div>
-                        <div class="surface-card interactive-card skill">
-                            <img src="/media/git_logo.png" alt="Git" />
-                        </div>
-                        <div class="surface-card interactive-card skill">
-                            <img src="/media/aws_logo.png" alt="AWS" />
-                        </div>
-                        <div class="surface-card interactive-card skill">
-                            <img src="/media/python_logo.webp" alt="Python" />
+            <section
+                class="section-panel about"
+                id="about"
+                data-accordion
+            >
+                <h2 class="section-title">
+                    <button
+                        class="section-toggle"
+                        id="about-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="about-content"
+                    >
+                        <span class="section-index" aria-hidden="true">01</span>
+                        <span class="section-label">About Me</span>
+                        <span class="section-icon" aria-hidden="true"></span>
+                    </button>
+                </h2>
+                <div
+                    class="section-content"
+                    id="about-content"
+                    role="region"
+                    aria-labelledby="about-toggle"
+                >
+                    <div class="section-content-inner">
+                        <div class="section-body">
+                            <div class="body">
+                                <div class="surface-card text">
+                                    <img
+                                        src="media/arda_kurama_headshot.png"
+                                        alt="Portrait of Arda Kurama"
+                                    />
+                                    <div class="subtitle">
+                                        Hey, I'm Arda. I was an SDE Intern at
+                                        Amazon last summer, and now I'm looking
+                                        for full-time engineering roles. Here's
+                                        some cool stuff I've worked on beyond
+                                        what's in my resume.
+                                    </div>
+                                </div>
+                                <div class="skills">
+                                    <div
+                                        class="surface-card interactive-card skill"
+                                    >
+                                        <img src="/media/C_logo.webp" alt="C" />
+                                    </div>
+                                    <div
+                                        class="surface-card interactive-card skill"
+                                    >
+                                        <img
+                                            src="/media/java_logo.png"
+                                            alt="Java"
+                                        />
+                                    </div>
+                                    <div
+                                        class="surface-card interactive-card skill"
+                                    >
+                                        <img
+                                            src="/media/linux_logo.png"
+                                            alt="Linux"
+                                        />
+                                    </div>
+                                    <div
+                                        class="surface-card interactive-card skill"
+                                    >
+                                        <img
+                                            src="/media/git_logo.png"
+                                            alt="Git"
+                                        />
+                                    </div>
+                                    <div
+                                        class="surface-card interactive-card skill"
+                                    >
+                                        <img
+                                            src="/media/aws_logo.png"
+                                            alt="AWS"
+                                        />
+                                    </div>
+                                    <div
+                                        class="surface-card interactive-card skill"
+                                    >
+                                        <img
+                                            src="/media/python_logo.webp"
+                                            alt="Python"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section class="section-panel highlights" id="highlights">
-                <h2 class="section-title">Pinned Highlights</h2>
-                <div class="highlights-grid">
-                    <article class="surface-card interactive-card highlight">
-                        <h3>Promptly</h3>
-                        <p>
-                            AI-native coding and interview practice platform.
-                            Currently in development.
-                        </p>
-                        <p class="stack">React, TypeScript, Go, Docker</p>
-                        <div class="links">
-                            <a
-                                class="cta-btn"
-                                href="https://github.com/arda-kurama/promptly"
-                                target="_blank"
-                                >GitHub (private)</a
-                            >
+            <section
+                class="section-panel projects"
+                id="projects"
+                data-accordion
+            >
+                <h2 class="section-title">
+                    <button
+                        class="section-toggle"
+                        id="projects-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="projects-content"
+                    >
+                        <span class="section-index" aria-hidden="true">02</span>
+                        <span class="section-label">Selected Projects</span>
+                        <span class="section-icon" aria-hidden="true"></span>
+                    </button>
+                </h2>
+                <div
+                    class="section-content"
+                    id="projects-content"
+                    role="region"
+                    aria-labelledby="projects-toggle"
+                >
+                    <div class="section-content-inner">
+                        <div class="section-body">
+                            <p class="section-subtitle">
+                                Products I&rsquo;ve designed, built, and put
+                                into people&rsquo;s hands.
+                            </p>
+
+                            <div class="projects-grid">
+                    <article class="surface-card project-card">
+                        <div class="project-copy">
+                            <p class="project-kicker">
+                                Featured &middot; Shipped
+                            </p>
+                            <h3>DineND</h3>
+                            <p class="project-summary">
+                                A faster way for Notre Dame students to browse
+                                live dining hall menus, understand nutrition,
+                                and plan meals around their goals.
+                            </p>
+
+                            <p class="project-outcome">
+                                Available on the App Store and used by hundreds
+                                of students each day.
+                            </p>
+
+                            <ul class="project-details">
+                                <li>
+                                    <strong>Live campus menus</strong>
+                                    <span
+                                        >An automated daily pipeline cleans and
+                                        publishes dining data.</span
+                                    >
+                                </li>
+                                <li>
+                                    <strong>Nutrition made useful</strong>
+                                    <span
+                                        >Students can build a plate and track
+                                        calories and macros in real time.</span
+                                    >
+                                </li>
+                                <li>
+                                    <strong>Grounded AI planning</strong>
+                                    <span
+                                        >Personalized meal suggestions use
+                                        what is actually available that
+                                        day.</span
+                                    >
+                                </li>
+                            </ul>
+
+                            <p class="project-stack">
+                                React Native &middot; TypeScript &middot; Python
+                                &middot; Flask &middot; AWS Lambda &middot; OpenAI
+                                &middot; Pinecone
+                            </p>
+
+                            <div class="project-links">
+                                <a
+                                    class="cta-btn project-primary-link"
+                                    href="https://apps.apple.com/us/app/dinend/id6747730251"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >View on the App Store</a
+                                >
+                                <a
+                                    class="cta-btn"
+                                    href="https://github.com/arda-kurama/dine-nd"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >Explore the code</a
+                                >
+                            </div>
                         </div>
-                    </article>
-                    <article class="surface-card interactive-card highlight">
-                        <h3>DineND</h3>
-                        <p>
-                            Mobile app for ND campus dining info and meal
-                            planning.
-                        </p>
-                        <p class="stack">
-                            React Native, TypeScript, Python, Flask, AWS Lambda
-                        </p>
-                        <div class="links">
-                            <a
-                                class="cta-btn"
-                                href="https://github.com/arda-kurama/dine-nd"
-                                target="_blank"
-                                >GitHub</a
-                            >
-                            <a
-                                class="cta-btn"
-                                href="https://apps.apple.com/us/app/dinend/id6747730251"
-                                target="_blank"
-                                >App Store</a
-                            >
+
+                        <div
+                            class="project-gallery"
+                            role="group"
+                            aria-label="DineND app screenshots"
+                        >
+                            <figure class="project-shot">
+                                <img
+                                    src="media/projects/dinend/menu.jpg"
+                                    alt="DineND dining hall browser"
+                                    width="444"
+                                    height="960"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                            <figure class="project-shot">
+                                <img
+                                    src="media/projects/dinend/nutrition.jpg"
+                                    alt="DineND live menu view"
+                                    width="444"
+                                    height="960"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                            <figure class="project-shot">
+                                <img
+                                    src="media/projects/dinend/planner.jpg"
+                                    alt="DineND plate and macro tracker"
+                                    width="444"
+                                    height="960"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
                         </div>
-                    </article>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <section class="section-panel coursework-preview" id="coursework">
-                <h2 class="section-title">Relevant Coursework</h2>
-                <p class="section-subtitle">
-                    Core CS and Math courses. Click course codes to view
-                    handwritten notes.
-                </p>
+            <section
+                class="section-panel coursework-preview"
+                id="coursework"
+                data-accordion
+            >
+                <h2 class="section-title">
+                    <button
+                        class="section-toggle"
+                        id="coursework-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="coursework-panel"
+                    >
+                        <span class="section-index" aria-hidden="true">03</span>
+                        <span class="section-label">Relevant Coursework</span>
+                        <span class="section-icon" aria-hidden="true"></span>
+                    </button>
+                </h2>
+                <div
+                    class="section-content"
+                    id="coursework-panel"
+                    role="region"
+                    aria-labelledby="coursework-toggle"
+                >
+                    <div class="section-content-inner">
+                        <div class="section-body">
+                            <p class="section-subtitle">
+                                Core CS and Math courses. Click course codes to
+                                view handwritten notes.
+                            </p>
 
-                <div class="coursework-content" id="courseworkContent">
+                            <div
+                                class="coursework-content"
+                                id="courseworkContent"
+                            >
                     <div class="coursework-semester">
                         <h4>Spring 2026</h4>
                         <ul class="course-list">
@@ -335,28 +514,55 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                            </div>
 
-                <div class="cta">
-                    <button
-                        class="cta-btn coursework-toggle"
-                        id="courseworkToggle"
-                        onclick="toggleCoursework()"
-                        aria-expanded="false"
-                        aria-controls="courseworkContent"
-                    >
-                        Show More Courses
-                    </button>
+                            <div class="cta">
+                                <button
+                                    class="cta-btn coursework-toggle"
+                                    id="courseworkToggle"
+                                    onclick="toggleCoursework()"
+                                    aria-expanded="false"
+                                    aria-controls="courseworkContent"
+                                >
+                                    Show More Courses
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <section class="section-panel youtube" id="youtube">
-                <h2 class="section-title">YouTube</h2>
-                <p class="section-subtitle">
-                    CS, music, and creative projects.
-                </p>
+            <section
+                class="section-panel youtube"
+                id="youtube"
+                data-accordion
+            >
+                <h2 class="section-title">
+                    <button
+                        class="section-toggle"
+                        id="youtube-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="youtube-content"
+                    >
+                        <span class="section-index" aria-hidden="true">04</span>
+                        <span class="section-label">YouTube</span>
+                        <span class="section-icon" aria-hidden="true"></span>
+                    </button>
+                </h2>
+                <div
+                    class="section-content"
+                    id="youtube-content"
+                    role="region"
+                    aria-labelledby="youtube-toggle"
+                >
+                    <div class="section-content-inner">
+                        <div class="section-body">
+                            <p class="section-subtitle">
+                                CS, music, and creative projects.
+                            </p>
 
-                <div class="youtube-channels">
+                            <div class="youtube-channels">
                     <article class="surface-card interactive-card channel">
                         <img
                             src="media/greatforest_logo.png"
@@ -403,17 +609,44 @@
                             target="_blank"
                             >View Channel</a
                         >
-                    </article>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <section class="section-panel home-contact" id="contact">
-                <h2 class="section-title">Contact</h2>
-                <p class="section-subtitle">
-                    Contact me wherever is most convenient.
-                </p>
+            <section
+                class="section-panel home-contact"
+                id="contact"
+                data-accordion
+            >
+                <h2 class="section-title">
+                    <button
+                        class="section-toggle"
+                        id="contact-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="contact-content"
+                    >
+                        <span class="section-index" aria-hidden="true">05</span>
+                        <span class="section-label">Contact</span>
+                        <span class="section-icon" aria-hidden="true"></span>
+                    </button>
+                </h2>
+                <div
+                    class="section-content"
+                    id="contact-content"
+                    role="region"
+                    aria-labelledby="contact-toggle"
+                >
+                    <div class="section-content-inner">
+                        <div class="section-body">
+                            <p class="section-subtitle">
+                                Contact me wherever is most convenient.
+                            </p>
 
-                <div class="contact-cards">
+                            <div class="contact-cards">
                     <a
                         class="surface-card interactive-card card"
                         href="mailto:ardakurama@gmail.com"
@@ -461,7 +694,10 @@
                             src="media/handshake_logo.webp"
                             alt="handshake_logo"
                         />
-                    </a>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
         </main>
