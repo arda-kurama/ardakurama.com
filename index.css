@@ -808,6 +808,46 @@ main {
     height: auto;
 }
 
+.project-card--systems h3 {
+    font-size: clamp(2.3rem, 4vw, 3.7rem);
+}
+
+.systems-gallery {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 1rem;
+    background:
+        radial-gradient(
+            circle at 65% 35%,
+            rgba(128, 255, 212, 0.15),
+            transparent 42%
+        ),
+        linear-gradient(145deg, #10241c, #07120e 72%);
+}
+
+.systems-gallery .project-shot,
+.systems-gallery .project-shot:nth-child(2),
+.systems-gallery .project-shot:nth-child(3) {
+    width: 94%;
+    background: #171a1c;
+    border-radius: 0.75rem;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42);
+    transform: none;
+}
+
+.systems-gallery .project-shot:first-child {
+    justify-self: start;
+}
+
+.systems-gallery .project-shot:nth-child(2) {
+    justify-self: end;
+}
+
+.systems-gallery .project-shot:nth-child(3) {
+    width: 86%;
+    justify-self: center;
+}
+
 /* ===== COURSEWORK ===== */
 .coursework-content {
     display: grid;
@@ -1153,6 +1193,12 @@ main {
     .project-shot:nth-child(3) {
         scroll-snap-align: center;
         transform: none;
+    }
+
+    .systems-gallery .project-shot,
+    .systems-gallery .project-shot:nth-child(2),
+    .systems-gallery .project-shot:nth-child(3) {
+        width: 100%;
     }
 
     .coursework-semester {

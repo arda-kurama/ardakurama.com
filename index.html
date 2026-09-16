@@ -10,7 +10,7 @@
         />
         <title>Arda Kurama</title>
         <link rel="icon" type="image/x-icon" href="media/favicon.ico" />
-        <link rel="stylesheet" href="index.css?v=accordion-2" />
+        <link rel="stylesheet" href="index.css?v=projects-3" />
         <script src="utilities/hamburger.js" defer></script>
         <script src="utilities/accordion.js?v=accordion-3" defer></script>
         <script src="utilities/typed.js" defer></script>
@@ -188,7 +188,7 @@
                         aria-controls="projects-content"
                     >
                         <span class="section-index" aria-hidden="true">02</span>
-                        <span class="section-label">Selected Projects</span>
+                        <span class="section-label">Cool Projects</span>
                         <span class="section-icon" aria-hidden="true"></span>
                     </button>
                 </h2>
@@ -200,16 +200,11 @@
                 >
                     <div class="section-content-inner">
                         <div class="section-body">
-                            <p class="section-subtitle">
-                                Products I&rsquo;ve designed, built, and put
-                                into people&rsquo;s hands.
-                            </p>
-
                             <div class="projects-grid">
                     <article class="surface-card project-card">
                         <div class="project-copy">
                             <p class="project-kicker">
-                                Featured &middot; Shipped
+                                Mobile App &middot; Shipped
                             </p>
                             <h3>DineND</h3>
                             <p class="project-summary">
@@ -308,7 +303,108 @@
                                 />
                             </figure>
                         </div>
-                                </article>
+                    </article>
+
+                    <article
+                        class="surface-card project-card project-card--systems"
+                    >
+                        <div class="project-copy">
+                            <p class="project-kicker">
+                                Distributed Systems
+                            </p>
+                            <h3>Distributed Filesystem</h3>
+                            <p class="project-summary">
+                                A shared remote filesystem where multiple users
+                                can navigate, edit, and synchronize files across
+                                replicated storage nodes from a custom shell.
+                            </p>
+
+                            <p class="project-outcome">
+                                Built with my friend Quinn Hynes for the final
+                                project of our Distributed Systems course.
+                            </p>
+
+                            <ul class="project-details">
+                                <li>
+                                    <strong>Consistent replicated writes</strong>
+                                    <span
+                                        >Reads use any available replica, while
+                                        two-phase commits keep every replica in
+                                        sync after an edit.</span
+                                    >
+                                </li>
+                                <li>
+                                    <strong>Failure-aware storage</strong>
+                                    <span
+                                        >Heartbeats detect offline nodes, stable
+                                        server IDs support rejoining, and logs
+                                        and checkpoints survive restarts.</span
+                                    >
+                                </li>
+                                <li>
+                                    <strong>A usable filesystem shell</strong>
+                                    <span
+                                        >Thirteen commands, permissions,
+                                        renewable file locks, and direct Vim
+                                        editing make the system practical to
+                                        explore.</span
+                                    >
+                                </li>
+                            </ul>
+
+                            <p class="project-stack">
+                                Python &middot; TCP sockets &middot; epoll &middot;
+                                threading &middot; JSON &middot; Vim
+                            </p>
+
+                            <div class="project-links">
+                                <a
+                                    class="cta-btn project-primary-link"
+                                    href="https://github.com/arda-kurama/distributed-filesystem"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >Explore the code</a
+                                >
+                            </div>
+                        </div>
+
+                        <div
+                            class="project-gallery systems-gallery"
+                            role="group"
+                            aria-label="Distributed filesystem visuals"
+                        >
+                            <figure class="project-shot">
+                                <img
+                                    src="media/projects/distributed-filesystem/shell.png"
+                                    alt="Custom filesystem shell creating directories and files"
+                                    width="1212"
+                                    height="340"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                            <figure class="project-shot">
+                                <img
+                                    src="media/projects/distributed-filesystem/architecture.png"
+                                    alt="Architecture for reading, editing, and replicating a file across storage servers"
+                                    width="1250"
+                                    height="688"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                            <figure class="project-shot">
+                                <img
+                                    src="media/projects/distributed-filesystem/performance.png"
+                                    alt="Latency and throughput results for up to 200 clients"
+                                    width="1000"
+                                    height="400"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </figure>
+                        </div>
+                    </article>
                             </div>
                         </div>
                     </div>
